@@ -1,10 +1,6 @@
 # Experiment 10: Manage Persistent Storage Using Amazon EBS
 
-
-<p align="center">
-  <img src="assets/project-overview.svg" alt="aws ebs persistent storage project overview" width="100%">
-</p>
-
+![aws ebs persistent storage project overview](https://raw.githubusercontent.com/chaituuu007/aws-ebs-persistent-storage/main/assets/project-overview.svg)
 A hands-on lab guide for creating, attaching, formatting, mounting, snapshotting and restoring an Amazon Elastic Block Store (EBS) volume for an EC2 Linux instance.
 
 ## Aim
