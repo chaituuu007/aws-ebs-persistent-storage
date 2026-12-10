@@ -15,7 +15,9 @@ if [[ ! "$DEV_NAME" =~ ^[a-zA-Z0-9._-]+$ ]] || [[ ! -b "$DEV_PATH" ]]; then
   exit 1
 fi
 
-if [[ "$DEV_PATH" == "$(findmnt -n -o SOURCE / | sed 's/[0-9]*$//')" ]]; then
+ROOT_SOURCE="$(findmnt -n -o SOURCE /)"
+ROOT_DISK_NAME="$(lsblk -s -n -o NAME "$ROOT_SOURCE" 2>/dev/null | tail -n1 || true)"
+if [[ -n "$ROOT_DISK_NAME" && "$DEV_PATH" == "/dev/$ROOT_DISK_NAME" ]]; then
   echo "Error: Refusing to format the root disk."
   exit 1
 fi
@@ -25,7 +27,7 @@ if lsblk -n -o MOUNTPOINTS "$DEV_PATH" | grep -q '[^[:space:]]'; then
   exit 1
 fi
 
-if [[ -n "$(lsblk -n -o FSTYPE "$DEV_PATH" | tr -d '[:space:]')" ]]; then
+if lsblk -nr -o FSTYPE "$DEV_PATH" | grep -q '[^[:space:]]'; then
   echo "Error: A filesystem already exists on this device. Refusing to overwrite it."
   exit 1
 fi
