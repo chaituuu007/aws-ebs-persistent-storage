@@ -1,0 +1,15 @@
+name: Shell safety checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n setup-ebs.sh
+      - name: Check destructive action is guarded
+        run: |
+          grep -q 'FORMAT \$DEV_NAME' setup-ebs.sh
+          grep -q 'mkfs.ext4' setup-ebs.sh
